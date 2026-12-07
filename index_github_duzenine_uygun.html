@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#260910">
+<title>Bizim Hikâyemiz ❤️</title>
+<style>
+:root{--bg:#16070c;--panel:#260d16;--panel2:#32101d;--wine:#741f38;--rose:#d68b9d;--cream:#f8e9e9;--muted:#c6aab1;--line:#5a2638;--gold:#d8b28a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#572033 0%,#210a12 48%,#120509 100%);color:var(--cream);font-family:Georgia,'Times New Roman',serif;line-height:1.6}button,input{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+.wrap{width:min(1100px,92%);margin:auto}.eyebrow{letter-spacing:.22em;text-transform:uppercase;color:var(--rose);font:11px Arial,sans-serif}.muted{color:var(--muted)}.center{text-align:center}
+.panel{background:linear-gradient(145deg,rgba(65,20,37,.9),rgba(31,9,17,.95));border:1px solid rgba(214,139,157,.22);border-radius:22px;box-shadow:0 18px 60px #0005}
+.btn{border:1px solid #a95770;background:linear-gradient(135deg,#8c2948,#59152e);color:#fff3f5;border-radius:999px;padding:12px 22px;transition:.2s}.btn:hover{transform:translateY(-2px);filter:brightness(1.12)}.btn.secondary{background:#2b101a;border-color:#704052}
+h1,h2,h3{font-weight:normal;line-height:1.2}h2{font-size:clamp(27px,4vw,40px);text-align:center;margin:0 0 12px}section{padding:70px 0}.section-intro{text-align:center;color:var(--muted);max-width:650px;margin:0 auto 30px}
+#login{min-height:100svh;display:grid;place-items:center;padding:24px}.login-card{width:min(470px,100%);padding:42px 30px;text-align:center}.lock{font-size:42px;color:var(--rose)}.login-card h1{font-size:34px;margin:8px 0}.login-card input{width:100%;padding:14px 16px;border-radius:12px;border:1px solid #754054;background:#17080e;color:white;margin:15px 0;outline:none}.login-card input:focus{border-color:var(--rose)}.error{color:#ff9eae;min-height:24px;font:13px Arial,sans-serif}
+header{position:sticky;top:0;z-index:10;background:#17070de8;backdrop-filter:blur(12px);border-bottom:1px solid #552437}nav{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;padding:12px 0}nav a{color:#e8cbd2;text-decoration:none;font:12px Arial,sans-serif;letter-spacing:.06em}nav a:hover{color:white}
+.hero{padding:90px 0 65px;text-align:center;position:relative;overflow:hidden}.hero:before,.hero:after{content:"✦";position:absolute;color:#a54d68;opacity:.35;font-size:36px}.hero:before{left:12%;top:30%}.hero:after{right:13%;bottom:25%}.hero h1{font-size:clamp(37px,7vw,76px);margin:14px auto;max-width:900px;text-shadow:0 8px 35px #0008}.hero h1 span{color:#e4a5b4}.hero p{color:#d4b6bf;font-size:18px}.ornament{color:#b45b76;letter-spacing:.5em}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.photo-card{overflow:hidden;padding:10px;cursor:zoom-in}.photo-card img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:14px;display:block;background:linear-gradient(135deg,#421726,#210b13)}.photo-card p{margin:10px 5px 4px;text-align:center;color:#e7cbd2;font-size:14px}
+.video-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}.video-card{padding:12px;cursor:pointer}.video-thumb{aspect-ratio:16/9;border-radius:14px;background:linear-gradient(135deg,#4a172a,#1a080e);display:grid;place-items:center;color:#f5cbd5;font:14px Arial,sans-serif}.play{font-size:34px;display:block}.video-card p{color:#e7cbd2;font-size:14px;padding:0 8px}
+.moods{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.mood{padding:20px 10px;text-align:center;background:#2b101a;border:1px solid #673047;border-radius:16px;color:#f8e9e9}.mood span{display:block;font-size:26px;margin-bottom:5px}.mood:hover{background:#4a172b}
+.todo-box{max-width:760px;margin:auto;padding:24px}.todo-form{display:flex;gap:10px}.todo-form input{flex:1;min-width:0;padding:13px 15px;background:#17080e;border:1px solid #754054;border-radius:12px;color:white}.todo-list{list-style:none;padding:0;margin:18px 0 0}.todo-list li{display:flex;align-items:center;gap:12px;padding:13px 4px;border-bottom:1px solid #542538}.todo-list li span{flex:1;overflow-wrap:anywhere}.todo-list li.done span{text-decoration:line-through;color:#a98d96}.todo-list input{accent-color:#b84f70;width:18px;height:18px}.delete{border:0;background:transparent;color:#d995a6;font-size:20px}
+.letters{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.letter{padding:22px;text-align:center}.letter .seal{font-size:30px}.letter h3{font-size:20px}.letter p{color:var(--muted);font:13px Arial,sans-serif}.letter.locked{opacity:.68}.letter button:disabled{cursor:not-allowed;opacity:.5}
+.proposal{text-align:center;padding:38px 24px;max-width:780px;margin:auto}.proposal h2{font-size:clamp(30px,5vw,48px);color:#f4dce2}.proposal-actions{display:flex;justify-content:center;gap:18px;align-items:center;min-height:75px;position:relative}.yes{font-size:18px;padding:14px 38px}.no{position:relative}.footer{text-align:center;padding:35px 10px;color:#9e7c87;font-size:13px}
+.modal{position:fixed;inset:0;background:#080307ed;z-index:30;display:grid;place-items:center;padding:20px}.modal-inner{max-width:min(900px,95vw);max-height:90vh;text-align:center}.modal-inner img,.modal-inner video{max-width:100%;max-height:78vh;border-radius:14px}.modal-inner p{color:#f1dce2}.modal-close{position:fixed;right:20px;top:16px;background:#481629;color:white;border:1px solid #a95770;border-radius:50%;width:42px;height:42px;font-size:22px}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:40;background:#572039;border:1px solid #b45b76;color:#fff;padding:14px 20px;border-radius:14px;max-width:min(90vw,560px);text-align:center;box-shadow:0 12px 40px #0009}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}.moods{grid-template-columns:repeat(2,1fr)}.letters{grid-template-columns:1fr}.hero{padding:65px 0 45px}section{padding:52px 0}nav{gap:13px}.todo-form{flex-direction:column}}
+@media(max-width:480px){.grid{gap:10px}.photo-card{padding:7px}.photo-card p{font-size:12px}.video-grid{grid-template-columns:1fr}.login-card{padding:32px 20px}}
+</style>
+</head>
+<body>
+<div id="login">
+  <div class="panel login-card">
+    <div class="lock">♡</div><div class="eyebrow">Sadece sana ait bir yer</div>
+    <h1>Hoş geldin sevgilim</h1>
+    <p class="muted">Bizim küçük dünyamıza girmek için şifreni yaz, güzelim.</p>
+    <form id="loginForm"><input id="password" type="password" autocomplete="current-password" placeholder="Şifremiz..." aria-label="Şifre"><button class="btn" type="submit">Kalbime gir ♡</button></form>
+    <div class="error" id="loginError"></div>
+  </div>
+</div>
+
+<div id="site" class="hidden">
+<header><nav>
+<a href="#baslangic">BAŞLANGIÇ</a><a href="#fotograflar">FOTOĞRAFLAR</a><a href="#videolar">VİDEOLAR</a><a href="#ruh-hali">RUH HÂLİ</a><a href="#listemiz">BİZİM LİSTEMİZ</a><a href="#mektuplar">MEKTUPLAR</a>
+</nav></header>
+<main>
+<section class="hero wrap" id="baslangic">
+  <div class="ornament">✧ ♡ ✧</div><div class="eyebrow">İyi ki varsın, iyi ki biz</div>
+  <h1>Hoş geldin <span>Hayatımın Anlamı</span>, yavrum, bebeğim, güzelim... <span>HER ŞEYİM.</span></h1>
+  <p>Bu küçük dünya, kalbimin en güzel yerine ait.</p><div class="ornament">──────── ♡ ────────</div>
+</section>
+
+<section id="fotograflar" class="wrap">
+<h2>Bizden geriye kalan güzel anlar</h2><p class="section-intro">Her fotoğrafın içinde yeniden yaşamak istediğim bir an var. Büyütmek için dokun, sevgilim.</p>
+<div class="grid" id="photoGrid"></div>
+</section>
+
+<section id="videolar" class="wrap">
+<h2>Biraz da bizden</h2><p class="section-intro">Bazı anlar fotoğraflara sığmıyor...</p>
+<div class="video-grid" id="videoGrid"></div>
+</section>
+
+<section id="ruh-hali" class="wrap">
+<h2>Şu an nasıl hissediyorsun, yavrum?</h2><p class="section-intro">Bir kutu seç, sana söylemek istediğim bir şey var.</p>
+<div class="moods">
+<button class="mood" data-mood="Özlemiş"><span>♡</span>Özlemiş</button>
+<button class="mood" data-mood="Neşeli"><span>✧</span>Neşeli</button>
+<button class="mood" data-mood="Acıkmış"><span>☕</span>Acıkmış</button>
+<button class="mood" data-mood="Üzgün"><span>☾</span>Üzgün</button>
+</div>
+</section>
+
+<section id="listemiz" class="wrap">
+<h2>Birlikte yapacaklarımız</h2><p class="section-intro">Hayallerimizi, planlarımızı ve küçük isteklerimizi buraya yazalım. İkimiz de ekleyebilir, silebilir ve tamamlandı diye işaretleyebiliriz.</p>
+<div class="panel todo-box">
+<form class="todo-form" id="todoForm"><input id="todoInput" maxlength="180" placeholder="Birlikte ne yapalım?..." required><button class="btn" type="submit">Ekle +</button></form>
+<ul class="todo-list" id="todoList"><li class="muted">Ortak liste bağlantısı ayarlandığında burada görünecek.</li></ul>
+<p id="syncStatus" class="muted" style="font:12px Arial,sans-serif;margin:16px 0 0">Ortak liste henüz bağlanmadı.</p>
+</div>
+</section>
+
+<section id="mektuplar" class="wrap">
+<h2>Sana bıraktığım mektuplar</h2><p class="section-intro">Bazı kelimeler doğru zamanı bekler.</p>
+<div class="letters" id="letterGrid"></div>
+</section>
+
+<section class="wrap">
+<div class="panel proposal">
+<div class="eyebrow">Sana son bir sorum var</div><h2>Benimle Evlenir Misin Aşkım?</h2><div class="ornament">♡</div>
+<div class="proposal-actions"><button class="btn yes" id="yesBtn">Evet ❤️</button><button class="btn secondary no" id="noBtn">Hayır</button></div>
+</div>
+</section>
+</main>
+<footer class="footer">Sonsuz sevgimle, sadece sana. ♡</footer>
+</div>
+
+<div id="modal" class="modal hidden" role="dialog" aria-modal="true"><button class="modal-close" id="modalClose" aria-label="Kapat">×</button><div class="modal-inner" id="modalContent"></div></div>
+<div id="toast" class="hidden"></div>
+<audio id="music" preload="none"></audio>
+
+<script type="module">
+/* ===================== KİŞİSELLEŞTİRME =====================
+   Fotoğrafları index.html ile aynı klasöre 01.jpeg ... 12.jpeg olarak koy.
+   Videoları index.html ile aynı klasöre 01.mp4 ve 02.mp4 olarak koy.
+   Şarkıları assets/music/01.mp3 ... 30.mp3 olarak koy.
+   İstersen aşağıdaki dosya yollarını değiştirebilirsin.
+*/
+const SITE_PASSWORD = "0811662026oğluşum57yaşar610";
+
+const photoNotes = [
+ "Sanki atkı değil de sen beni sarıyomussun gibi",
+ "Dudaklarına gözlerine ömür adadığım",
+ "En güzel öpücüklerden biri",
+ "Brew hatırası",
+ "Sen omzuma yatınca ben daha rahat oluyorum",
+ "Kokun herşeye bedel",
+ "Gözlerimi kapatıp sadece öpmek istedim",
+ "Soğuk hava da olsa sen beni ısıtıyosun",
+ "Hayatımın en kötü günlerinden ama yanımda sen varsın",
+ "Orada bir iz mi var?",
+ "Bir yıl değil her yılbaşı seninle",
+ "8 kasım el tutuşma günü :)"
+];
+const photos = Array.from({length:12},(_,i)=>({src:`${String(i+1).padStart(2,"0")}.jpeg`,note:photoNotes[i]}));
+const videos = [
+ {src:"01.mp4",note:"Seni öperkenki hislerim çok başka, sadece gözlerimi kapatıp yaşamak istiyorum o anı. Aşka çarem yok :)"},
+ {src:"02.mp4",note:"Hayatım senin yanındayken aynen böyle geçiyor. Sanki arkada güzel bizi anlatan bir şarkı çalıyormuş gibi, her şey çok huzurlu sessiz sakin; seni tam öperken de şarkının en güzel yeri girmesi gibi :)"}
+];
+const moods = {
+ "Özlemiş":"Seni çok seviyorum aşkım, ben de seni çok özledim. Sonraki buluşmamızda seni daha çok öpeceğim, saracağım.",
+ "Neşeli":"Hep böyle yavrum, sana kurban olurum ben, gülüşün çok hoşuma gidiyor.",
+ "Acıkmış":"Yanında olsam beni yiyebilirdin yavrum, imkanlar dolayısıyla yapamıyoruz ama aşağıda sana tatlı-içecek ikramı verebilirim.",
+ "Üzgün":"Bebeğim, hiçbir şeyi takma kafana. Seni hep sevdim, seviyorum, seveceğim. Hep yanındaydım, yanındayım, yanında olacağım; bir sorun varsa da beraber çözelim sevgilim."
+};
+const letters = [
+ {date:"8 Kasım 2026",openAt:"2026-11-08T00:00:00+03:00",title:"İlk mektubum",body:"Hayatım, her şeyim, bebeğim, canım kızım, güzelim, yavrum; benimle çıkar mısın?"},
+ {date:"1 Ocak 2027",openAt:"2027-01-01T00:00:00+03:00",title:"Yeni yıl mektubun",body:"Ben seninle bir yılbaşı değil, yıllar değil, bir ömür geçirmek istiyorum sevgilim. Her şeyimsin sen benim, seninle geçen her günüm zaten bir kutlamaydı ama yeni bir yıla yine senin ellerini tutarak girmek, geleceğe dair en büyük şansım. Hayatımın en güzel yılı, seni yine çok sevdiğim bir yıldı. Yeni yılda seni daha da çok seveceğime söz veriyorum."},
+ {date:"8 Kasım 2027 · 00.00",openAt:"2027-11-08T00:00:00+03:00",title:"Birinci yıl dönümümüz",body:"Yavrum seninle seneleri doldurduk ama manevi olarak, bir çift olarak 1. yılımızı doldurduk. Bugün sadece bir tarih değil, hayatımın en güzel kararının yıl dönümü. Seninle başlayan bu hikaye, hayatımın en güzel sayfası oldu. Zamanın nasıl geçtiğini anlamıyorum derler ya, seninle geçen zamanı çok iyi anlıyorum. Çünkü seninle olduğum her an, hayatımın en farkında, en huzurlu ve en değerli anı. Dünyadaki tüm gürültünün içinde sadece senin sesini, tüm kalabalığın içinde sadece senin ruhunu seçtim. İyi ki hayatımdasın, yıl dönümümüz kutlu olsun sevgilim..."}
+];
+
+/* 30 günlük müzik sırası: 01.mp3 ... 30.mp3.
+   Döngünün başlangıcı 7 Aralık 2026 olarak ayarlandı. */
+const musicStartDate = "2026-12-07";
+const musicFiles = Array.from({length:30},(_,i)=>`assets/music/${String(i+1).padStart(2,"0")}.mp3`);
+
+/* Firebase Realtime Database bağlantısı:
+   Firebase projesi oluşturup Authentication > Anonymous girişini aç.
+   Realtime Database oluştur. Aşağıdaki alanları kendi web uygulama
+   yapılandırmandaki değerlerle doldur. Ayrıntılı kurulum notu HTML dosyasının
+   yanında verilen README dosyasında. */
+const firebaseConfig = {
+  apiKey: "AIzaSyC6r0MZHWv0XbkL7wzLR50f-4PB3uYOnEk",
+  authDomain: "BURAYA_FIREBASE_AUTH_DOMAIN",
+  databaseURL: "BURAYA_FIREBASE_DATABASE_URL",
+  projectId: "msxx-b23d8",
+  storageBucket: "msxx-b23d8.firebasestorage.app",
+  messagingSenderId: "252932072091",
+  appId: "1:252932072091:web:6789b576141f3c646d1c3a",
+  measurementId: "G-6YGEDGMT5W"
+};
+
+const firebaseReady = Object.values(firebaseConfig).every(v=>v && !String(v).includes("BURAYA_") && !String(v).includes("PROJECT_ID") && !String(v).includes("FIREBASE_") && !String(v).includes("MESSAGING_") && v!=="APP_ID");
+
+const $ = s=>document.querySelector(s);
+const escapeHtml = s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function toast(message){const el=$("#toast");el.textContent=message;el.classList.remove("hidden");clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.classList.add("hidden"),5000)}
+function openModal(html){$("#modalContent").innerHTML=html;$("#modal").classList.remove("hidden")}
+function closeModal(){$("#modal").classList.add("hidden");$("#modalContent").innerHTML=""}
+$("#modalClose").addEventListener("click",closeModal);$("#modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
+
+$("#loginForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ if($("#password").value===SITE_PASSWORD){$("#login").classList.add("hidden");$("#site").classList.remove("hidden");sessionStorage.setItem("site-unlocked","yes");startMusic();if(firebaseReady)connectSharedList();else $("#syncStatus").textContent="Ortak listeyi açmak için Firebase bağlantı bilgileri eklenmeli."}
+ else $("#loginError").textContent="Şifre doğru değil, bir daha dene sevgilim.";
+});
+if(sessionStorage.getItem("site-unlocked")==="yes"){$("#login").classList.add("hidden");$("#site").classList.remove("hidden");startMusic();if(firebaseReady)connectSharedList();}
+
+/* Fotoğraf kartları */
+$("#photoGrid").innerHTML=photos.map((p,i)=>`<article class="panel photo-card" data-photo="${i}"><img src="${p.src}" alt="Bizden anı ${i+1}" loading="lazy" onerror="this.style.opacity='.2';this.alt='Fotoğraf ${i+1} eklenecek'"><p>${escapeHtml(p.note)}</p></article>`).join("");
+$("#photoGrid").addEventListener("click",e=>{const card=e.target.closest("[data-photo]");if(!card)return;const p=photos[+card.dataset.photo];openModal(`<img src="${p.src}" alt="Büyütülmüş fotoğraf"><p>${escapeHtml(p.note)}</p>`)});
+
+/* Videolar */
+$("#videoGrid").innerHTML=videos.map((v,i)=>`<article class="panel video-card" data-video="${i}"><div class="video-thumb"><div><span class="play">▶</span>Videoyu aç</div></div><p>${escapeHtml(v.note)}</p></article>`).join("");
+$("#videoGrid").addEventListener("click",e=>{const card=e.target.closest("[data-video]");if(!card)return;const v=videos[+card.dataset.video];openModal(`<video src="${v.src}" controls autoplay playsinline></video><p>${escapeHtml(v.note)}</p>`)});
+
+/* Ruh hâli */
+document.querySelectorAll("[data-mood]").forEach(b=>b.addEventListener("click",()=>toast(moods[b.dataset.mood])));
+
+/* Mektuplar */
+function renderLetters(){
+ const now=Date.now();
+ $("#letterGrid").innerHTML=letters.map((l,i)=>{
+  const unlocked=now>=new Date(l.openAt).getTime();
+  return `<article class="panel letter ${unlocked?"":"locked"}"><div class="seal">${unlocked?"✉":"🔒"}</div><h3>${escapeHtml(l.title)}</h3><p>${escapeHtml(l.date)}</p><button class="btn ${unlocked?"":"secondary"}" data-letter="${i}" ${unlocked?"":"disabled"}>${unlocked?"Mektubu aç ♡":"Zamanı gelince açılacak"}</button></article>`;
+ }).join("");
+}
+renderLetters();setInterval(renderLetters,30000);
+$("#letterGrid").addEventListener("click",e=>{const b=e.target.closest("[data-letter]");if(!b)return;const l=letters[+b.dataset.letter];if(Date.now()<new Date(l.openAt).getTime())return;openModal(`<div class="panel" style="padding:30px"><div class="eyebrow">${escapeHtml(l.date)}</div><h2>${escapeHtml(l.title)}</h2><p style="white-space:pre-wrap;line-height:1.9">${escapeHtml(l.body)}</p></div>`);});
+
+/* Evlilik teklifi */
+$("#noBtn").addEventListener("mouseenter",evadeNo);$("#noBtn").addEventListener("click",evadeNo);
+function evadeNo(){const b=$("#noBtn");const area=b.parentElement.getBoundingClientRect();const x=Math.random()*Math.max(20,area.width-100);const y=(Math.random()-.5)*80;b.style.position="absolute";b.style.left=Math.min(x,area.width-90)+"px";b.style.top=(area.height/2+y-20)+"px"}
+$("#yesBtn").addEventListener("click",()=>openModal(`<div class="panel" style="padding:34px"><div style="font-size:48px">💍❤️</div><h2>Benim cevabım hep sensin.</h2><p style="font-size:19px">Zaten hayır diye bir şansın yoktu yavrum. Bir ömür senin olmak istiyorum, hayatımı sana adamak istiyorum sevgilim.</p></div>`));
+
+/* Günlük müzik */
+function startMusic(){
+ const start=new Date(musicStartDate+"T00:00:00+03:00");
+ const today=new Date();
+ const day=Math.floor((new Date(today.getFullYear(),today.getMonth(),today.getDate())-new Date(start.getFullYear(),start.getMonth(),start.getDate()))/86400000);
+ const index=((day%30)+30)%30;
+ const audio=$("#music");audio.src=musicFiles[index];audio.loop=true;
+ audio.play().catch(()=>toast("Müziği başlatmak için ekrana bir kez dokunabilirsin. ♡"));
+ document.addEventListener("pointerdown",()=>{if(audio.paused)audio.play().catch(()=>{});},{once:true});
+}
+
+/* Firebase ile iki cihazda ortak liste */
+let db=null;
+async function connectSharedList(){
+ try{
+  const [appMod,authMod,dbMod]=await Promise.all([
+   import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js"),
+   import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js"),
+   import("https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js")
+  ]);
+  const app=appMod.initializeApp(firebaseConfig);
+  const auth=authMod.getAuth(app);
+  await authMod.signInAnonymously(auth);
+  db=dbMod.getDatabase(app);
+  const tasksRef=dbMod.ref(db,"couples-site/tasks");
+  dbMod.onValue(tasksRef,snap=>renderTasks(snap.val()||{}));
+  $("#syncStatus").textContent="Ortak liste bağlı. Değişiklikleriniz birbirinize yansıyacak. ♡";
+  $("#todoForm").addEventListener("submit",async e=>{
+   e.preventDefault();const input=$("#todoInput");const value=input.value.trim();if(!value)return;
+   await dbMod.push(tasksRef,{text:value,done:false,createdAt:Date.now()});input.value="";
+  });
+  $("#todoList").addEventListener("change",async e=>{
+   const cb=e.target.closest("[data-task-check]");if(!cb)return;
+   await dbMod.update(dbMod.ref(db,`couples-site/tasks/${cb.dataset.taskCheck}`),{done:cb.checked});
+  });
+  $("#todoList").addEventListener("click",async e=>{
+   const del=e.target.closest("[data-task-delete]");if(!del)return;
+   await dbMod.remove(dbMod.ref(db,`couples-site/tasks/${del.dataset.taskDelete}`));
+  });
+ }catch(err){console.error(err);$("#syncStatus").textContent="Ortak liste bağlantısı kurulamadı. Firebase ayarlarını ve izinleri kontrol et."}
+}
+function renderTasks(data){
+ const entries=Object.entries(data).sort((a,b)=>(a[1].createdAt||0)-(b[1].createdAt||0));
+ $("#todoList").innerHTML=entries.length?entries.map(([id,t])=>`<li class="${t.done?"done":""}"><input type="checkbox" data-task-check="${escapeHtml(id)}" ${t.done?"checked":""} aria-label="Tamamlandı"><span>${escapeHtml(t.text||"")}</span><button class="delete" data-task-delete="${escapeHtml(id)}" aria-label="Sil">×</button></li>`).join(""):'<li class="muted">Henüz bir plan yok. İlk hayalinizi ekleyin. ♡</li>';
+}
+</script>
+</body>
+</html>

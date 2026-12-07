@@ -120,7 +120,7 @@ const photoNotes = [
  "Bir yıl değil her yılbaşı seninle",
  "8 kasım el tutuşma günü :)"
 ];
-const photos = Array.from({length:12},(_,i)=>({src:`assets/photos/${String(i+1).padStart(2,"0")}.jpg`,note:photoNotes[i]}));
+const photos = Array.from({length:12},(_,i)=>({src:`${String(i+1).padStart(2,"0")}.jpeg`,note:photoNotes[i]}));
 const videos = [
  {src:"01.mp4",note:"Seni öperkenki hislerim çok başka, sadece gözlerimi kapatıp yaşamak istiyorum o anı. Aşka çarem yok :)"},
  {src:"02.mp4",note:"Hayatım senin yanındayken aynen böyle geçiyor. Sanki arkada güzel bizi anlatan bir şarkı çalıyormuş gibi, her şey çok huzurlu sessiz sakin; seni tam öperken de şarkının en güzel yeri girmesi gibi :)"}

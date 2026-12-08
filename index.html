@@ -5,6 +5,30 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#260910">
 <title>Bizim Hikâyemiz ❤️</title>
+  .password-wrap{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.password-wrap input{
+  flex:1;
+  min-width:0;
+}
+.show-password{
+  width:48px;
+  height:48px;
+  flex-shrink:0;
+  margin:0;
+  border:1px solid #a95770;
+  border-radius:50%;
+  background:#481629;
+  color:#f8e9e9;
+  font-size:23px;
+  cursor:pointer;
+}
+.show-password:hover{
+  background:#741f38;
+}
 <style>
 :root{--bg:#16070c;--panel:#260d16;--panel2:#32101d;--wine:#741f38;--rose:#d68b9d;--cream:#f8e9e9;--muted:#c6aab1;--line:#5a2638;--gold:#d8b28a}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#572033 0%,#210a12 48%,#120509 100%);color:var(--cream);font-family:Georgia,'Times New Roman',serif;line-height:1.6}button,input{font:inherit}button{cursor:pointer}.hidden{display:none!important}
@@ -36,8 +60,13 @@ header{position:sticky;top:0;z-index:10;background:#17070de8;backdrop-filter:blu
     <div class="lock">♡</div><div class="eyebrow">Sadece sana ait bir yer</div>
     <h1>Hoş geldin sevgilim</h1>
     <p class="muted">Bizim küçük dünyamıza girmek için şifreni yaz, güzelim.</p>
-    <form id="loginForm"><input id="password" type="password" autocomplete="current-password" placeholder="Şifremiz..." aria-label="Şifre"><button class="btn" type="submit">Kalbime gir ♡</button></form>
-    <div class="error" id="loginError"></div>
+<form id="loginForm">
+  <div class="password-wrap">
+    <input id="password" type="password" autocomplete="current-password" placeholder="Şifremiz..." aria-label="Şifre">
+    <button class="show-password" type="button" id="togglePassword">♡</button>
+  </div>
+  <button class="btn" type="submit">Kalbime gir ♡</button>
+</form>    <div class="error" id="loginError"></div>
   </div>
 </div>
 
@@ -133,7 +162,16 @@ function closeModal(){
 $("#modalClose").addEventListener("click",closeModal);
 $("#modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#modal").classList.contains("hidden"))closeModal()});
-
+$("#togglePassword").addEventListener("click",()=>{
+  const password=$("#password");
+  const showing=password.type==="text";
+  password.type=showing?"password":"text";
+  $("#togglePassword").textContent=showing?"♡":"♥";
+  $("#togglePassword").setAttribute(
+    "aria-label",
+    showing?"Şifreyi göster":"Şifreyi gizle"
+  );
+});
 $("#loginForm").addEventListener("submit",e=>{
  e.preventDefault();
  if($("#password").value===SITE_PASSWORD){

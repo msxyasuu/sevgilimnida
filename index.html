@@ -195,7 +195,7 @@ async function playMusic(){
 }
 $("#musicToggle").addEventListener("click",()=>{if(music.paused)playMusic();else{music.pause();updateMusicButton();}});
 music.addEventListener("play",updateMusicButton);music.addEventListener("pause",updateMusicButton);
-music.addEventListener("error",()=>toast("Şarkı dosyası bulunamadı. assets/music klasöründeki dosya adlarını kontrol et."));
+music.addEventListener("error",()=>toast("Şarkı yüklenemedi. Dosya bağlantısını kontrol et."));
 music.addEventListener("ended",()=>{music.currentTime=0;playMusic();});
 
 let db=null,dbMod=null,sharedConnected=false;

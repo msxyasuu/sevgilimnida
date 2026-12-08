@@ -183,14 +183,22 @@ function todaysMusicIndex(){
 }
 const music=$("#music");
 let selectedMusicIndex=todaysMusicIndex();
-music.src=musicFiles[selectedMusicIndex];music.loop=true;
+let musicLoaded=false;
+music.loop=true;
 $("#musicLabel").textContent=`Günün şarkısı · ${String(selectedMusicIndex+1).padStart(2,"0")}/30`;
 function updateMusicButton(){
  $("#musicToggle").textContent=music.paused?"▶":"Ⅱ";
  $("#musicToggle").setAttribute("aria-label",music.paused?"Müziği oynat":"Müziği duraklat");
 }
 async function playMusic(){
- try{await music.play();updateMusicButton();}
+ try{
+  if(!musicLoaded){
+   music.src=musicFiles[selectedMusicIndex];
+   musicLoaded=true;
+  }
+  await music.play();
+  updateMusicButton();
+ }
  catch(err){updateMusicButton();toast("Müziği başlatmak için sağ alttaki ▶ düğmesine dokun. ♡");}
 }
 $("#musicToggle").addEventListener("click",()=>{if(music.paused)playMusic();else{music.pause();updateMusicButton();}});

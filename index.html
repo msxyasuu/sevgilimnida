@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="tr">
 <head>
@@ -5,7 +6,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#260910">
 <title>Bizim Hikâyemiz ❤️</title>
-  .password-wrap{
+
+<style>
+.password-wrap{
   display:flex;
   align-items:center;
   gap:8px;
@@ -29,7 +32,7 @@
 .show-password:hover{
   background:#741f38;
 }
-<style>
+
 :root{--bg:#16070c;--panel:#260d16;--panel2:#32101d;--wine:#741f38;--rose:#d68b9d;--cream:#f8e9e9;--muted:#c6aab1;--line:#5a2638;--gold:#d8b28a}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#572033 0%,#210a12 48%,#120509 100%);color:var(--cream);font-family:Georgia,'Times New Roman',serif;line-height:1.6}button,input{font:inherit}button{cursor:pointer}.hidden{display:none!important}
 .wrap{width:min(1100px,92%);margin:auto}.eyebrow{letter-spacing:.22em;text-transform:uppercase;color:var(--rose);font:11px Arial,sans-serif}.muted{color:var(--muted)}.center{text-align:center}
@@ -63,10 +66,11 @@ header{position:sticky;top:0;z-index:10;background:#17070de8;backdrop-filter:blu
 <form id="loginForm">
   <div class="password-wrap">
     <input id="password" type="password" autocomplete="current-password" placeholder="Şifremiz..." aria-label="Şifre">
-    <button class="show-password" type="button" id="togglePassword">♡</button>
+    <button class="show-password" type="button" id="togglePassword" aria-label="Şifreyi göster">♡</button>
   </div>
   <button class="btn" type="submit">Kalbime gir ♡</button>
-</form>    <div class="error" id="loginError"></div>
+</form>
+<div class="error" id="loginError"></div>
   </div>
 </div>
 
@@ -162,6 +166,7 @@ function closeModal(){
 $("#modalClose").addEventListener("click",closeModal);
 $("#modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#modal").classList.contains("hidden"))closeModal()});
+
 $("#togglePassword").addEventListener("click",()=>{
   const password=$("#password");
   const showing=password.type==="text";
@@ -172,6 +177,7 @@ $("#togglePassword").addEventListener("click",()=>{
     showing?"Şifreyi göster":"Şifreyi gizle"
   );
 });
+
 $("#loginForm").addEventListener("submit",e=>{
  e.preventDefault();
  if($("#password").value===SITE_PASSWORD){

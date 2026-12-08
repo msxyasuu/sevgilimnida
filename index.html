@@ -22,9 +22,12 @@ header{position:sticky;top:0;z-index:10;background:#17070de8;backdrop-filter:blu
 .letters{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.letter{padding:22px;text-align:center}.letter .seal{font-size:30px}.letter h3{font-size:20px}.letter p{color:var(--muted);font:13px Arial,sans-serif}.letter.locked{opacity:.68}.letter button:disabled{cursor:not-allowed;opacity:.5}
 .proposal{text-align:center;padding:38px 24px;max-width:780px;margin:auto}.proposal h2{font-size:clamp(30px,5vw,48px);color:#f4dce2}.proposal-actions{display:flex;justify-content:center;gap:18px;align-items:center;min-height:75px;position:relative}.yes{font-size:18px;padding:14px 38px}.no{position:relative}.footer{text-align:center;padding:35px 10px;color:#9e7c87;font-size:13px}
 .modal{position:fixed;inset:0;background:#080307ed;z-index:30;display:grid;place-items:center;padding:20px}.modal-inner{max-width:min(900px,95vw);max-height:90vh;text-align:center}.modal-inner img,.modal-inner video{max-width:100%;max-height:78vh;border-radius:14px}.modal-inner p{color:#f1dce2}.modal-close{position:fixed;right:20px;top:16px;background:#481629;color:white;border:1px solid #a95770;border-radius:50%;width:42px;height:42px;font-size:22px}
-#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:40;background:#572039;border:1px solid #b45b76;color:#fff;padding:14px 20px;border-radius:14px;max-width:min(90vw,560px);text-align:center;box-shadow:0 12px 40px #0009}
+#toast{position:fixed;bottom:88px;left:50%;transform:translateX(-50%);z-index:40;background:#572039;border:1px solid #b45b76;color:#fff;padding:14px 20px;border-radius:14px;max-width:min(90vw,560px);text-align:center;box-shadow:0 12px 40px #0009}
+#musicDock{position:fixed;right:16px;bottom:16px;z-index:25;display:flex;align-items:center;gap:10px;padding:10px 12px;background:#210a13ed;border:1px solid #a95770;border-radius:999px;box-shadow:0 8px 28px #0008;font:12px Arial,sans-serif}
+#musicToggle{border:0;border-radius:50%;width:38px;height:38px;background:#8c2948;color:white;font-size:17px}
+#musicLabel{color:#f2dce2;max-width:170px}
 @media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}.moods{grid-template-columns:repeat(2,1fr)}.letters{grid-template-columns:1fr}.hero{padding:65px 0 45px}section{padding:52px 0}nav{gap:13px}.todo-form{flex-direction:column}}
-@media(max-width:480px){.grid{gap:10px}.photo-card{padding:7px}.photo-card p{font-size:12px}.video-grid{grid-template-columns:1fr}.login-card{padding:32px 20px}}
+@media(max-width:480px){.grid{gap:10px}.photo-card{padding:7px}.photo-card p{font-size:12px}.video-grid{grid-template-columns:1fr}.login-card{padding:32px 20px}#musicLabel{max-width:120px}}
 </style>
 </head>
 <body>
@@ -48,145 +51,116 @@ header{position:sticky;top:0;z-index:10;background:#17070de8;backdrop-filter:blu
   <h1>Hoş geldin <span>Hayatımın Anlamı</span>, yavrum, bebeğim, güzelim... <span>HER ŞEYİM.</span></h1>
   <p>Bu küçük dünya, kalbimin en güzel yerine ait.</p><div class="ornament">──────── ♡ ────────</div>
 </section>
-
 <section id="fotograflar" class="wrap">
 <h2>Bizden geriye kalan güzel anlar</h2><p class="section-intro">Her fotoğrafın içinde yeniden yaşamak istediğim bir an var. Büyütmek için dokun, sevgilim.</p>
 <div class="grid" id="photoGrid"></div>
 </section>
-
 <section id="videolar" class="wrap">
 <h2>Biraz da bizden</h2><p class="section-intro">Bazı anlar fotoğraflara sığmıyor...</p>
 <div class="video-grid" id="videoGrid"></div>
 </section>
-
 <section id="ruh-hali" class="wrap">
 <h2>Şu an nasıl hissediyorsun, yavrum?</h2><p class="section-intro">Bir kutu seç, sana söylemek istediğim bir şey var.</p>
 <div class="moods">
-<button class="mood" data-mood="Özlemiş"><span>♡</span>Özlemiş</button>
-<button class="mood" data-mood="Neşeli"><span>✧</span>Neşeli</button>
-<button class="mood" data-mood="Acıkmış"><span>☕</span>Acıkmış</button>
-<button class="mood" data-mood="Üzgün"><span>☾</span>Üzgün</button>
+<button class="mood" data-mood="Özlemiş"><span>♡</span>Özlemiş</button><button class="mood" data-mood="Neşeli"><span>✧</span>Neşeli</button><button class="mood" data-mood="Acıkmış"><span>☕</span>Acıkmış</button><button class="mood" data-mood="Üzgün"><span>☾</span>Üzgün</button>
 </div>
 </section>
-
 <section id="listemiz" class="wrap">
 <h2>Birlikte yapacaklarımız</h2><p class="section-intro">Hayallerimizi, planlarımızı ve küçük isteklerimizi buraya yazalım. İkimiz de ekleyebilir, silebilir ve tamamlandı diye işaretleyebiliriz.</p>
 <div class="panel todo-box">
 <form class="todo-form" id="todoForm"><input id="todoInput" maxlength="180" placeholder="Birlikte ne yapalım?..." required><button class="btn" type="submit">Ekle +</button></form>
-<ul class="todo-list" id="todoList"><li class="muted">Ortak liste bağlantısı ayarlandığında burada görünecek.</li></ul>
-<p id="syncStatus" class="muted" style="font:12px Arial,sans-serif;margin:16px 0 0">Ortak liste henüz bağlanmadı.</p>
+<ul class="todo-list" id="todoList"><li class="muted">Ortak liste bağlantısı ayarlanıyor...</li></ul>
+<p id="syncStatus" class="muted" style="font:12px Arial,sans-serif;margin:16px 0 0">Ortak listeye bağlanılıyor...</p>
 </div>
 </section>
-
 <section id="mektuplar" class="wrap">
-<h2>Sana bıraktığım mektuplar</h2><p class="section-intro">Bazı kelimeler doğru zamanı bekler.</p>
-<div class="letters" id="letterGrid"></div>
+<h2>Sana bıraktığım mektuplar</h2><p class="section-intro">Bazı kelimeler doğru zamanı bekler.</p><div class="letters" id="letterGrid"></div>
 </section>
-
-<section class="wrap">
-<div class="panel proposal">
-<div class="eyebrow">Sana son bir sorum var</div><h2>Benimle Evlenir Misin Aşkım?</h2><div class="ornament">♡</div>
-<div class="proposal-actions"><button class="btn yes" id="yesBtn">Evet ❤️</button><button class="btn secondary no" id="noBtn">Hayır</button></div>
-</div>
-</section>
+<section class="wrap"><div class="panel proposal"><div class="eyebrow">Sana son bir sorum var</div><h2>Benimle Evlenir Misin Aşkım?</h2><div class="ornament">♡</div><div class="proposal-actions"><button class="btn yes" id="yesBtn">Evet ❤️</button><button class="btn secondary no" id="noBtn">Hayır</button></div></div></section>
 </main>
 <footer class="footer">Sonsuz sevgimle, sadece sana. ♡</footer>
 </div>
 
 <div id="modal" class="modal hidden" role="dialog" aria-modal="true"><button class="modal-close" id="modalClose" aria-label="Kapat">×</button><div class="modal-inner" id="modalContent"></div></div>
 <div id="toast" class="hidden"></div>
+<div id="musicDock" class="hidden"><button id="musicToggle" aria-label="Müziği oynat">▶</button><span id="musicLabel">Günün şarkısı · 01/30</span></div>
 <audio id="music" preload="none"></audio>
 
 <script type="module">
-/* ===================== KİŞİSELLEŞTİRME =====================
-   Fotoğrafları index.html ile aynı klasöre 01.jpeg ... 12.jpeg olarak koy.
-   Videoları index.html ile aynı klasöre 01.mp4 ve 02.mp4 olarak koy.
-   Şarkıları assets/music/01.mp3 ... 30.mp3 olarak koy.
-   İstersen aşağıdaki dosya yollarını değiştirebilirsin.
-*/
 const SITE_PASSWORD = "0811662026oğluşum57yaşar610";
-
 const photoNotes = [
- "Sanki atkı değil de sen beni sarıyomussun gibi",
- "Dudaklarına gözlerine ömür adadığım",
- "En güzel öpücüklerden biri",
- "Sen omzuma yatınca ben daha rahat oluyorum",
- "Brew Hatırası",
- "Kokun herşeye bedel",
- "Gözlerimi kapatıp sadece öpmek istedim",
- "Soğuk hava da olsa sen beni ısıtıyosun",
- "Hayatımın en kötü günlerinden ama yanımda sen varsın",
- "Orada bir iz mi var?",
- "Bir yıl değil her yılbaşı seninle",
- "8 kasım el tutuşma günü :)"
+ "Sanki atkı değil de sen beni sarıyomussun gibi","Dudaklarına gözlerine ömür adadığım","En güzel öpücüklerden biri","Sen omzuma yatınca ben daha rahat oluyorum","Brew Hatırası","Kokun herşeye bedel","Gözlerimi kapatıp sadece öpmek istedim","Soğuk hava da olsa sen beni ısıtıyosun","Hayatımın en kötü günlerinden ama yanımda sen varsın","Orada bir iz mi var?","Bir yıl değil her yılbaşı seninle","8 kasım el tutuşma günü :)"
 ];
-const photos = Array.from({length:12},(_,i)=>({src:`${String(i+1).padStart(2,"0")}.jpeg`,note:photoNotes[i]}));
-const videos = [
+const photos=Array.from({length:12},(_,i)=>({src:`${String(i+1).padStart(2,"0")}.jpeg`,note:photoNotes[i]}));
+const videos=[
  {src:"01.mp4",note:"Seni öperkenki hislerim çok başka, sadece gözlerimi kapatıp yaşamak istiyorum o anı. Aşka çarem yok :)"},
  {src:"02.mp4",note:"Hayatım senin yanındayken aynen böyle geçiyor. Sanki arkada güzel bizi anlatan bir şarkı çalıyormuş gibi, her şey çok huzurlu sessiz sakin; seni tam öperken de şarkının en güzel yeri girmesi gibi :)"}
 ];
-const moods = {
+const moods={
  "Özlemiş":"Seni çok seviyorum aşkım, ben de seni çok özledim. Sonraki buluşmamızda seni daha çok öpeceğim, saracağım.",
  "Neşeli":"Hep böyle yavrum, sana kurban olurum ben, gülüşün çok hoşuma gidiyor.",
  "Acıkmış":"Yanında olsam beni yiyebilirdin yavrum, imkanlar dolayısıyla yapamıyoruz ama aşağıda sana tatlı-içecek ikramı verebilirim.",
  "Üzgün":"Bebeğim, hiçbir şeyi takma kafana. Seni hep sevdim, seviyorum, seveceğim. Hep yanındaydım, yanındayım, yanında olacağım; bir sorun varsa da beraber çözelim sevgilim."
 };
-const letters = [
+const letters=[
  {date:"8 Kasım 2026",openAt:"2026-11-08T00:00:00+03:00",title:"İlk mektubum",body:"Hayatım, her şeyim, bebeğim, canım kızım, güzelim, yavrum; benimle çıkar mısın?"},
  {date:"1 Ocak 2027",openAt:"2027-01-01T00:00:00+03:00",title:"Yeni yıl mektubun",body:"Ben seninle bir yılbaşı değil, yıllar değil, bir ömür geçirmek istiyorum sevgilim. Her şeyimsin sen benim, seninle geçen her günüm zaten bir kutlamaydı ama yeni bir yıla yine senin ellerini tutarak girmek, geleceğe dair en büyük şansım. Hayatımın en güzel yılı, seni yine çok sevdiğim bir yıldı. Yeni yılda seni daha da çok seveceğime söz veriyorum."},
  {date:"8 Kasım 2027 · 00.00",openAt:"2027-11-08T00:00:00+03:00",title:"Birinci yıl dönümümüz",body:"Yavrum seninle seneleri doldurduk ama manevi olarak, bir çift olarak 1. yılımızı doldurduk. Bugün sadece bir tarih değil, hayatımın en güzel kararının yıl dönümü. Seninle başlayan bu hikaye, hayatımın en güzel sayfası oldu. Zamanın nasıl geçtiğini anlamıyorum derler ya, seninle geçen zamanı çok iyi anlıyorum. Çünkü seninle olduğum her an, hayatımın en farkında, en huzurlu ve en değerli anı. Dünyadaki tüm gürültünün içinde sadece senin sesini, tüm kalabalığın içinde sadece senin ruhunu seçtim. İyi ki hayatımdasın, yıl dönümümüz kutlu olsun sevgilim..."}
 ];
-
-/* 30 günlük müzik sırası: 01.mp3 ... 30.mp3.
-   Döngünün başlangıcı 7 Aralık 2026 olarak ayarlandı. */
-const musicStartDate = "2026-12-07";
-const musicFiles = Array.from({length:30},(_,i)=>`assets/music/${String(i+1).padStart(2,"0")}.mp3`);
-
-/* Firebase Realtime Database bağlantısı:
-   Firebase projesi oluşturup Authentication > Anonymous girişini aç.
-   Realtime Database oluştur. Aşağıdaki alanları kendi web uygulama
-   yapılandırmandaki değerlerle doldur. Ayrıntılı kurulum notu HTML dosyasının
-   yanında verilen README dosyasında. */
-const firebaseConfig = {
-  apiKey: "AIzaSyC6r0MZHWv0XbkL7wzLR50f-4PB3uYOnEk",
-  authDomain: "BURAYA_FIREBASE_AUTH_DOMAIN",
-  databaseURL: "BURAYA_FIREBASE_DATABASE_URL",
-  projectId: "msxx-b23d8",
-  storageBucket: "msxx-b23d8.firebasestorage.app",
-  messagingSenderId: "252932072091",
-  appId: "1:252932072091:web:6789b576141f3c646d1c3a",
-  measurementId: "G-6YGEDGMT5W"
+const musicStartDate="2026-12-07";
+const musicFiles=Array.from({length:30},(_,i)=>`assets/music/${String(i+1).padStart(2,"0")}.mp3`);
+const firebaseConfig={
+ apiKey:"AIzaSyC6rOMZHwV0Xbkl7mzLR50f-4PB3uYOnEk",
+ authDomain:"msxx-b23d8.firebaseapp.com",
+ databaseURL:"https://msxx-b23d8-default-rtdb.firebaseio.com",
+ projectId:"msxx-b23d8",
+ storageBucket:"msxx-b23d8.firebasestorage.app",
+ messagingSenderId:"252932072091",
+ appId:"1:252932072091:web:6789b576141f3c646d1c3e",
+ measurementId:"G-6YGEDGMT54"
 };
-
-const firebaseReady = Object.values(firebaseConfig).every(v=>v && !String(v).includes("BURAYA_") && !String(v).includes("PROJECT_ID") && !String(v).includes("FIREBASE_") && !String(v).includes("MESSAGING_") && v!=="APP_ID");
-
-const $ = s=>document.querySelector(s);
-const escapeHtml = s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=s=>document.querySelector(s);
+const escapeHtml=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function toast(message){const el=$("#toast");el.textContent=message;el.classList.remove("hidden");clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.classList.add("hidden"),5000)}
 function openModal(html){$("#modalContent").innerHTML=html;$("#modal").classList.remove("hidden")}
-function closeModal(){$("#modal").classList.add("hidden");$("#modalContent").innerHTML=""}
-$("#modalClose").addEventListener("click",closeModal);$("#modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal()});
-document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
+let resumeMusicAfterVideo=false;
+function closeModal(){
+ const video=$("#modalContent video");
+ if(video)video.pause();
+ $("#modal").classList.add("hidden");$("#modalContent").innerHTML="";
+ if(resumeMusicAfterVideo){resumeMusicAfterVideo=false;playMusic();}
+}
+$("#modalClose").addEventListener("click",closeModal);
+$("#modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#modal").classList.contains("hidden"))closeModal()});
 
 $("#loginForm").addEventListener("submit",e=>{
  e.preventDefault();
- if($("#password").value===SITE_PASSWORD){$("#login").classList.add("hidden");$("#site").classList.remove("hidden");sessionStorage.setItem("site-unlocked","yes");startMusic();if(firebaseReady)connectSharedList();else $("#syncStatus").textContent="Ortak listeyi açmak için Firebase bağlantı bilgileri eklenmeli."}
- else $("#loginError").textContent="Şifre doğru değil, bir daha dene sevgilim.";
+ if($("#password").value===SITE_PASSWORD){
+  $("#login").classList.add("hidden");$("#site").classList.remove("hidden");sessionStorage.setItem("site-unlocked","yes");
+  $("#musicDock").classList.remove("hidden");playMusic();connectSharedList();
+ }else $("#loginError").textContent="Şifre doğru değil, bir daha dene sevgilim.";
 });
-if(sessionStorage.getItem("site-unlocked")==="yes"){$("#login").classList.add("hidden");$("#site").classList.remove("hidden");startMusic();if(firebaseReady)connectSharedList();}
+if(sessionStorage.getItem("site-unlocked")==="yes"){
+ $("#login").classList.add("hidden");$("#site").classList.remove("hidden");$("#musicDock").classList.remove("hidden");connectSharedList();
+}
 
-/* Fotoğraf kartları */
 $("#photoGrid").innerHTML=photos.map((p,i)=>`<article class="panel photo-card" data-photo="${i}"><img src="${p.src}" alt="Bizden anı ${i+1}" loading="lazy" onerror="this.style.opacity='.2';this.alt='Fotoğraf ${i+1} eklenecek'"><p>${escapeHtml(p.note)}</p></article>`).join("");
 $("#photoGrid").addEventListener("click",e=>{const card=e.target.closest("[data-photo]");if(!card)return;const p=photos[+card.dataset.photo];openModal(`<img src="${p.src}" alt="Büyütülmüş fotoğraf"><p>${escapeHtml(p.note)}</p>`)});
 
-/* Videolar */
 $("#videoGrid").innerHTML=videos.map((v,i)=>`<article class="panel video-card" data-video="${i}"><div class="video-thumb"><div><span class="play">▶</span>Videoyu aç</div></div><p>${escapeHtml(v.note)}</p></article>`).join("");
-$("#videoGrid").addEventListener("click",e=>{const card=e.target.closest("[data-video]");if(!card)return;const v=videos[+card.dataset.video];openModal(`<video src="${v.src}" controls autoplay playsinline></video><p>${escapeHtml(v.note)}</p>`)});
-
-/* Ruh hâli */
+$("#videoGrid").addEventListener("click",e=>{
+ const card=e.target.closest("[data-video]");if(!card)return;
+ const v=videos[+card.dataset.video],audio=$("#music");
+ resumeMusicAfterVideo=!audio.paused;
+ if(!audio.paused)audio.pause();
+ openModal(`<video src="${v.src}" controls autoplay playsinline></video><p>${escapeHtml(v.note)}</p>`);
+ const video=$("#modalContent video");
+ video.addEventListener("ended",()=>{if(resumeMusicAfterVideo){resumeMusicAfterVideo=false;playMusic();}});
+ video.addEventListener("error",()=>toast("Video açılamadı. Dosya adını ve konumunu kontrol et."));
+});
 document.querySelectorAll("[data-mood]").forEach(b=>b.addEventListener("click",()=>toast(moods[b.dataset.mood])));
 
-/* Mektuplar */
 function renderLetters(){
  const now=Date.now();
  $("#letterGrid").innerHTML=letters.map((l,i)=>{
@@ -197,51 +171,73 @@ function renderLetters(){
 renderLetters();setInterval(renderLetters,30000);
 $("#letterGrid").addEventListener("click",e=>{const b=e.target.closest("[data-letter]");if(!b)return;const l=letters[+b.dataset.letter];if(Date.now()<new Date(l.openAt).getTime())return;openModal(`<div class="panel" style="padding:30px"><div class="eyebrow">${escapeHtml(l.date)}</div><h2>${escapeHtml(l.title)}</h2><p style="white-space:pre-wrap;line-height:1.9">${escapeHtml(l.body)}</p></div>`);});
 
-/* Evlilik teklifi */
 $("#noBtn").addEventListener("mouseenter",evadeNo);$("#noBtn").addEventListener("click",evadeNo);
-function evadeNo(){const b=$("#noBtn");const area=b.parentElement.getBoundingClientRect();const x=Math.random()*Math.max(20,area.width-100);const y=(Math.random()-.5)*80;b.style.position="absolute";b.style.left=Math.min(x,area.width-90)+"px";b.style.top=(area.height/2+y-20)+"px"}
+function evadeNo(){const b=$("#noBtn"),area=b.parentElement.getBoundingClientRect(),x=Math.random()*Math.max(20,area.width-100),y=(Math.random()-.5)*80;b.style.position="absolute";b.style.left=Math.min(x,area.width-90)+"px";b.style.top=(area.height/2+y-20)+"px"}
 $("#yesBtn").addEventListener("click",()=>openModal(`<div class="panel" style="padding:34px"><div style="font-size:48px">💍❤️</div><h2>Benim cevabım hep sensin.</h2><p style="font-size:19px">Zaten hayır diye bir şansın yoktu yavrum. Bir ömür senin olmak istiyorum, hayatımı sana adamak istiyorum sevgilim.</p></div>`));
 
-/* Günlük müzik */
-function startMusic(){
- const start=new Date(musicStartDate+"T00:00:00+03:00");
- const today=new Date();
- const day=Math.floor((new Date(today.getFullYear(),today.getMonth(),today.getDate())-new Date(start.getFullYear(),start.getMonth(),start.getDate()))/86400000);
- const index=((day%30)+30)%30;
- const audio=$("#music");audio.src=musicFiles[index];audio.loop=true;
- audio.play().catch(()=>toast("Müziği başlatmak için ekrana bir kez dokunabilirsin. ♡"));
- document.addEventListener("pointerdown",()=>{if(audio.paused)audio.play().catch(()=>{});},{once:true});
+function todaysMusicIndex(){
+ const [sy,sm,sd]=musicStartDate.split("-").map(Number);
+ const start=Date.UTC(sy,sm-1,sd);
+ const now=new Date(),today=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
+ return ((Math.floor((today-start)/86400000)%30)+30)%30;
 }
+const music=$("#music");
+let selectedMusicIndex=todaysMusicIndex();
+music.src=musicFiles[selectedMusicIndex];music.loop=true;
+$("#musicLabel").textContent=`Günün şarkısı · ${String(selectedMusicIndex+1).padStart(2,"0")}/30`;
+function updateMusicButton(){
+ $("#musicToggle").textContent=music.paused?"▶":"Ⅱ";
+ $("#musicToggle").setAttribute("aria-label",music.paused?"Müziği oynat":"Müziği duraklat");
+}
+async function playMusic(){
+ try{await music.play();updateMusicButton();}
+ catch(err){updateMusicButton();toast("Müziği başlatmak için sağ alttaki ▶ düğmesine dokun. ♡");}
+}
+$("#musicToggle").addEventListener("click",()=>{if(music.paused)playMusic();else{music.pause();updateMusicButton();}});
+music.addEventListener("play",updateMusicButton);music.addEventListener("pause",updateMusicButton);
+music.addEventListener("error",()=>toast("Şarkı dosyası bulunamadı. assets/music klasöründeki dosya adlarını kontrol et."));
+music.addEventListener("ended",()=>{music.currentTime=0;playMusic();});
 
-/* Firebase ile iki cihazda ortak liste */
-let db=null;
+let db=null,dbMod=null,sharedConnected=false;
 async function connectSharedList(){
+ if(sharedConnected)return;
+ $("#syncStatus").textContent="Ortak listeye bağlanılıyor...";
  try{
-  const [appMod,authMod,dbMod]=await Promise.all([
+  const [appMod,authMod,databaseMod]=await Promise.all([
    import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js"),
    import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js"),
    import("https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js")
   ]);
-  const app=appMod.initializeApp(firebaseConfig);
+  const app=appMod.getApps().length?appMod.getApp():appMod.initializeApp(firebaseConfig);
   const auth=authMod.getAuth(app);
   await authMod.signInAnonymously(auth);
-  db=dbMod.getDatabase(app);
+  db=databaseMod.getDatabase(app);dbMod=databaseMod;
   const tasksRef=dbMod.ref(db,"couples-site/tasks");
-  dbMod.onValue(tasksRef,snap=>renderTasks(snap.val()||{}));
-  $("#syncStatus").textContent="Ortak liste bağlı. Değişiklikleriniz birbirinize yansıyacak. ♡";
+  dbMod.onValue(tasksRef,snap=>renderTasks(snap.val()||{}),err=>{
+   console.error(err);$("#syncStatus").textContent="Veritabanı okuma izni yok. Firebase Database Rules ayarını kontrol et.";
+  });
   $("#todoForm").addEventListener("submit",async e=>{
-   e.preventDefault();const input=$("#todoInput");const value=input.value.trim();if(!value)return;
-   await dbMod.push(tasksRef,{text:value,done:false,createdAt:Date.now()});input.value="";
+   e.preventDefault();const input=$("#todoInput"),value=input.value.trim();if(!value)return;
+   try{await dbMod.push(tasksRef,{text:value,done:false,createdAt:Date.now()});input.value="";}
+   catch(err){console.error(err);toast("Listeye eklenemedi. Firebase izinlerini kontrol et.");}
   });
   $("#todoList").addEventListener("change",async e=>{
    const cb=e.target.closest("[data-task-check]");if(!cb)return;
-   await dbMod.update(dbMod.ref(db,`couples-site/tasks/${cb.dataset.taskCheck}`),{done:cb.checked});
+   try{await dbMod.update(dbMod.ref(db,`couples-site/tasks/${cb.dataset.taskCheck}`),{done:cb.checked});}
+   catch(err){console.error(err);toast("Değişiklik kaydedilemedi.");}
   });
   $("#todoList").addEventListener("click",async e=>{
    const del=e.target.closest("[data-task-delete]");if(!del)return;
-   await dbMod.remove(dbMod.ref(db,`couples-site/tasks/${del.dataset.taskDelete}`));
+   try{await dbMod.remove(dbMod.ref(db,`couples-site/tasks/${del.dataset.taskDelete}`));}
+   catch(err){console.error(err);toast("Silinemedi. Firebase izinlerini kontrol et.");}
   });
- }catch(err){console.error(err);$("#syncStatus").textContent="Ortak liste bağlantısı kurulamadı. Firebase ayarlarını ve izinleri kontrol et."}
+  sharedConnected=true;
+  $("#syncStatus").textContent="Ortak liste bağlı. Değişiklikleriniz birbirinize yansıyacak. ♡";
+ }catch(err){
+  console.error(err);
+  const msg=err?.code==="auth/operation-not-allowed"?"Firebase'de Anonymous giriş etkin değil.":err?.code==="auth/unauthorized-domain"?"GitHub Pages adresi Firebase yetkili alan adlarına eklenmemiş.":"Firebase bağlantısı kurulamadı. Ayarları ve veritabanı izinlerini kontrol et.";
+  $("#syncStatus").textContent=msg;
+ }
 }
 function renderTasks(data){
  const entries=Object.entries(data).sort((a,b)=>(a[1].createdAt||0)-(b[1].createdAt||0));

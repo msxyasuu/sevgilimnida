@@ -177,6 +177,7 @@ const firebaseConfig={
  measurementId:"G-6YGEDGMT54"
 };
 const $=s=>document.querySelector(s);
+  let loveMap = null;
   function updateLoveCounter(){
   const start = new Date("2026-11-08T00:00:00+03:00").getTime();
   const diff = Math.max(0, Date.now() - start);
@@ -365,7 +366,6 @@ function renderTasks(data){
 }
   // Bizim özel haritamız ❤️
 // Bizim özel haritamız ❤️
-let loveMap = null;
 
 function initLoveMap(){
   if(loveMap) {

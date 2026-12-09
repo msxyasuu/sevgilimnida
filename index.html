@@ -55,6 +55,10 @@ header{position:sticky;top:0;z-index:10;background:#17070de8;backdrop-filter:blu
 #musicLabel{color:#f2dce2;max-width:170px}
 @media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}.moods{grid-template-columns:repeat(2,1fr)}.letters{grid-template-columns:1fr}.hero{padding:65px 0 45px}section{padding:52px 0}nav{gap:13px}.todo-form{flex-direction:column}}
 @media(max-width:480px){.grid{gap:10px}.photo-card{padding:7px}.photo-card p{font-size:12px}.video-grid{grid-template-columns:1fr}.login-card{padding:32px 20px}#musicLabel{max-width:120px}}
+  .leaflet-pane,
+.leaflet-control-container {
+  z-index: 1 !important;
+}
 </style>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>

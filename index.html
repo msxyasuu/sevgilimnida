@@ -56,6 +56,8 @@ header{position:sticky;top:0;z-index:10;background:#17070de8;backdrop-filter:blu
 @media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}.moods{grid-template-columns:repeat(2,1fr)}.letters{grid-template-columns:1fr}.hero{padding:65px 0 45px}section{padding:52px 0}nav{gap:13px}.todo-form{flex-direction:column}}
 @media(max-width:480px){.grid{gap:10px}.photo-card{padding:7px}.photo-card p{font-size:12px}.video-grid{grid-template-columns:1fr}.login-card{padding:32px 20px}#musicLabel{max-width:120px}}
 </style>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 </head>
 <body>
 <div id="login">
@@ -95,6 +97,20 @@ header{position:sticky;top:0;z-index:10;background:#17070de8;backdrop-filter:blu
 <section id="fotograflar" class="wrap">
 <h2>Bizden geriye kalan güzel anlar</h2><p class="section-intro">Her fotoğrafın içinde yeniden yaşamak istediğim bir an var. Büyütmek için dokun, sevgilim.</p>
 <div class="grid" id="photoGrid"></div>
+</section>
+  <section id="bizimHaritamiz" class="wrap">
+  <div class="eyebrow">♡ BİZİM HİKÂYEMİZ ♡</div>
+  <h2>Birlikte olduğumuz yerler</h2>
+  <p class="section-intro">Bazı yerler vardır, içinde kocaman anılar saklar...</p>
+
+  <div id="loveMap" style="
+    width:100%;
+    height:420px;
+    border:2px solid #754054;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 10px 35px #0008;
+  "></div>
 </section>
 <section id="videolar" class="wrap">
 <h2>Biraz da bizden</h2><p class="section-intro">Bazı anlar fotoğraflara sığmıyor...</p>
@@ -216,11 +232,15 @@ $("#loginForm").addEventListener("submit",e=>{
  e.preventDefault();
  if($("#password").value===SITE_PASSWORD){
   $("#login").classList.add("hidden");$("#site").classList.remove("hidden");sessionStorage.setItem("site-unlocked","yes");
-  $("#musicDock").classList.remove("hidden");playMusic();connectSharedList();
+  initLoveMap();
+$("#musicDock").classList.remove("hidden");playMusic();connectSharedList();
  }else $("#loginError").textContent="Şifre doğru değil, bir daha dene sevgilim.";
 });
 if(sessionStorage.getItem("site-unlocked")==="yes"){
- $("#login").classList.add("hidden");$("#site").classList.remove("hidden");$("#musicDock").classList.remove("hidden");connectSharedList();
+ $("#login").classList.add("hidden");$("#site").classList.remove("hidden");
+ initLoveMap();
+ $("#musicDock").classList.remove("hidden");connectSharedList();
+}
 }
 
 $("#photoGrid").innerHTML=photos.map((p,i)=>`<article class="panel photo-card" data-photo="${i}"><img src="${p.src}" alt="Bizden anı ${i+1}" loading="lazy" onerror="this.style.opacity='.2';this.alt='Fotoğraf ${i+1} eklenecek'"><p>${escapeHtml(p.note)}</p></article>`).join("");
@@ -343,6 +363,50 @@ function renderTasks(data){
  const entries=Object.entries(data).sort((a,b)=>(a[1].createdAt||0)-(b[1].createdAt||0));
  $("#todoList").innerHTML=entries.length?entries.map(([id,t])=>`<li class="${t.done?"done":""}"><input type="checkbox" data-task-check="${escapeHtml(id)}" ${t.done?"checked":""} aria-label="Tamamlandı"><span>${escapeHtml(t.text||"")}</span><button class="delete" data-task-delete="${escapeHtml(id)}" aria-label="Sil">×</button></li>`).join(""):'<li class="muted">Henüz bir plan yok. İlk hayalinizi ekleyin. ♡</li>';
 }
+  // Bizim özel haritamız ❤️
+// Bizim özel haritamız ❤️
+let loveMap = null;
+
+function initLoveMap(){
+  if(loveMap) {
+    setTimeout(()=>loveMap.invalidateSize(),150);
+    return;
+  }
+
+  loveMap = L.map("loveMap", {
+    scrollWheelZoom: false
+  }).setView([39.8387, 33.5005], 16);
+
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom: 19,
+    attribution: "&copy; OpenStreetMap"
+  }).addTo(loveMap);
+
+  const heartIcon = L.divIcon({
+    className: "",
+    html: '<div style="font-size:38px;color:#e83e65;text-shadow:0 2px 8px #000;">♥</div>',
+    iconSize: [38,38],
+    iconAnchor: [19,19]
+  });
+
+  L.marker([39.838383, 33.496638], {
+    icon: heartIcon
+  }).addTo(loveMap).bindPopup(
+    "Hikâyemizin başladığı yer. İyi ki o gün oradaydık. ❤️",
+    {closeButton:false}
+  );
+
+  L.marker([39.8390566, 33.5043643], {
+    icon: heartIcon
+  }).addTo(loveMap).bindPopup(
+    "Seninle en çok vakit geçirdiğim, her köşesinde bir anımız olan yer. ❤️",
+    {closeButton:false}
+  );
+
+  setTimeout(()=>loveMap.invalidateSize(),150);
+}
+    closeButton: false
+  });
 </script>
 </body>
 </html>

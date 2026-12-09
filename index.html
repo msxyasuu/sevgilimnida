@@ -241,7 +241,7 @@ if(sessionStorage.getItem("site-unlocked")==="yes"){
  initLoveMap();
  $("#musicDock").classList.remove("hidden");connectSharedList();
 }
-}
+
 
 $("#photoGrid").innerHTML=photos.map((p,i)=>`<article class="panel photo-card" data-photo="${i}"><img src="${p.src}" alt="Bizden anı ${i+1}" loading="lazy" onerror="this.style.opacity='.2';this.alt='Fotoğraf ${i+1} eklenecek'"><p>${escapeHtml(p.note)}</p></article>`).join("");
 $("#photoGrid").addEventListener("click",e=>{const card=e.target.closest("[data-photo]");if(!card)return;const p=photos[+card.dataset.photo];openModal(`<img src="${p.src}" alt="Büyütülmüş fotoğraf"><p>${escapeHtml(p.note)}</p>`)});

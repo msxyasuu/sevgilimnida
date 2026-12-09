@@ -203,7 +203,21 @@ $("#videoGrid").addEventListener("click",e=>{
  video.addEventListener("ended",()=>{if(resumeMusicAfterVideo){resumeMusicAfterVideo=false;playMusic();}});
  video.addEventListener("error",()=>toast("Video açılamadı. Dosya adını ve konumunu kontrol et."));
 });
-document.querySelectorAll("[data-mood]").forEach(b=>b.addEventListener("click",()=>toast(moods[b.dataset.mood])));
+document.querySelectorAll("[data-mood]").forEach(b=>{
+ b.addEventListener("click",()=>{
+  const mood=b.dataset.mood;
+  openModal(`
+   <div class="panel" style="padding:32px 24px;max-width:520px;margin:auto">
+    <div class="eyebrow">Sana özel küçük bir not</div>
+    <div style="font-size:38px;margin:12px 0">♡</div>
+    <h2>${escapeHtml(mood)}</h2>
+    <p style="font-size:18px;line-height:1.9;color:#f1dce2">${escapeHtml(moods[mood])}</p>
+    <button class="btn" id="closeMoodMessage">Kalbime dön ♡</button>
+   </div>
+  `);
+  $("#closeMoodMessage").addEventListener("click",closeModal);
+ });
+});
 
 function renderLetters(){
  const now=Date.now();

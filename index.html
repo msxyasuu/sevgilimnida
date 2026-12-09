@@ -84,6 +84,14 @@ header{position:sticky;top:0;z-index:10;background:#17070de8;backdrop-filter:blu
   <h1>Hoş geldin <span>Hayatımın Anlamı</span>, yavrum, bebeğim, güzelim... <span>HER ŞEYİM.</span></h1>
   <p>Bu küçük dünya, kalbimin en güzel yerine ait.</p><div class="ornament">──────── ♡ ────────</div>
 </section>
+  <section class="wrap center" id="sayac">
+  <div class="panel" style="padding:35px 20px">
+    <div class="eyebrow">Birlikte geçen zamanımız</div>
+    <h2>Seninle geçen her saniye güzel ♡</h2>
+    <div id="loveCounter" style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:25px 0"></div>
+    <p class="muted">8 Kasım 2026 · 00.00'dan beri, sonsuza kadar... ❤️</p>
+  </div>
+</section>
 <section id="fotograflar" class="wrap">
 <h2>Bizden geriye kalan güzel anlar</h2><p class="section-intro">Her fotoğrafın içinde yeniden yaşamak istediğim bir an var. Büyütmek için dokun, sevgilim.</p>
 <div class="grid" id="photoGrid"></div>
@@ -153,6 +161,32 @@ const firebaseConfig={
  measurementId:"G-6YGEDGMT54"
 };
 const $=s=>document.querySelector(s);
+  function updateLoveCounter(){
+  const start = new Date("2026-11-08T00:00:00+03:00").getTime();
+  const diff = Math.max(0, Date.now() - start);
+
+  const days = Math.floor(diff / 86400000);
+  const hours = Math.floor((diff % 86400000) / 3600000);
+  const minutes = Math.floor((diff % 3600000) / 60000);
+  const seconds = Math.floor((diff % 60000) / 1000);
+
+  const values = [
+    [days, "GÜN"],
+    [hours, "SAAT"],
+    [minutes, "DAKİKA"],
+    [seconds, "SANİYE"]
+  ];
+
+  $("#loveCounter").innerHTML = values.map(([number, label]) => `
+    <div style="background:#481629;border:1px solid #754054;border-radius:14px;padding:18px 14px;min-width:85px">
+      <div style="font-size:32px;color:#f8e9e9;font-variant-numeric:tabular-nums">${number}</div>
+      <div style="font:11px Arial;color:#d68b9d;margin-top:5px">${label}</div>
+    </div>
+  `).join("");
+}
+
+updateLoveCounter();
+setInterval(updateLoveCounter, 1000);
 const escapeHtml=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function toast(message){const el=$("#toast");el.textContent=message;el.classList.remove("hidden");clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.classList.add("hidden"),5000)}
 function openModal(html){$("#modalContent").innerHTML=html;$("#modal").classList.remove("hidden")}
